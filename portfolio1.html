@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.S.Nikash | Personal Portfolio</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080b1b;
+    color: white;
+}
+
+:root {
+    --purple: #a855f7;
+    --blue: #6366f1;
+    --light: #c4b5fd;
+    --card: #151a32;
+}
+
+.navbar {
+    background: rgba(8,11,27,0.95);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    color: var(--purple) !important;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 15px;
+    transition: .3s;
+}
+
+.nav-link:hover {
+    color: var(--purple) !important;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at 80% 30%, #30205b, #080b1b 55%);
+    padding: 100px 0 60px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero h3 {
+    color: var(--light);
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #c0c2d4;
+    line-height: 1.8;
+}
+
+.hero-image {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    box-shadow: 0 0 50px #9333ea80;
+}
+
+.hero-image i {
+    font-size: 120px;
+    color: white;
+}
+
+.btn-main {
+    background: linear-gradient(90deg, #9333ea, #6366f1);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 8px 5px 8px 0;
+    transition: .3s;
+}
+
+.btn-main:hover {
+    transform: translateY(-4px);
+    color: white;
+    box-shadow: 0 5px 20px #36056380;
+}
+
+section {
+    padding: 90px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--purple);
+}
+
+.about-text {
+    color: #c4c6d8;
+    line-height: 1.9;
+}
+
+.info-card, .skill-card, .project-card, .education-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #34305b;
+    transition: .4s;
+    height: 100%;
+}
+
+.info-card:hover, .skill-card:hover,
+.project-card:hover, .education-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 10px 30px #9333ea25;
+}
+
+.info-card i, .project-card i {
+    font-size: 35px;
+    color: var(--purple);
+    margin-bottom: 15px;
+}
+
+.skill-card {
+    text-align: center;
+}
+
+.skill-card h5 {
+    margin-bottom: 15px;
+}
+
+.progress {
+    height: 9px;
+    background: #30334a;
+    border-radius: 20px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #9333ea, #6366f1);
+}
+
+.skill-percent {
+    color: var(--light);
+    font-size: 13px;
+    text-align: right;
+    margin-top: 7px;
+}
+
+.education-card h4,
+.project-card h4 {
+    color: var(--light);
+    margin-bottom: 15px;
+}
+
+.education-card p,
+.project-card p {
+    color: #c4c6d8;
+    line-height: 1.8;
+}
+
+.percentage {
+    font-size: 45px;
+    font-weight: 800;
+    color: var(--purple);
+}
+
+.contact-form {
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #34305b;
+}
+
+.form-control {
+    background: #0d1228;
+    border: 1px solid #393c5a;
+    color: white;
+    padding: 13px;
+    margin-bottom: 18px;
+}
+
+.form-control:focus {
+    background: #0d1228;
+    color: white;
+    border-color: var(--purple);
+    box-shadow: 0 0 8px #9333ea50;
+}
+
+.form-control::placeholder {
+    color: #a3a5b8;
+}
+
+footer {
+    background: #050713;
+    padding: 30px 0;
+    text-align: center;
+    color: #aaa;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 23px;
+    margin: 10px;
+    transition: .3s;
+}
+
+.social-icons a:hover {
+    color: var(--purple);
+}
+
+footer a {
+    color: var(--light);
+    text-decoration: none;
+    margin: 8px;
+}
+
+@media(max-width:768px) {
+    .hero {
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 210px;
+        height: 210px;
+        margin-top: 40px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#home">Nikash.</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+<div class="row align-items-center">
+
+<div class="col-lg-7">
+<p style="color:#a855f7;font-weight:600;">WELCOME TO MY PORTFOLIO</p>
+
+<h1>Hello, I'm <span>D.S.Nikash</span></h1>
+
+<h3>M.Sc. Computer Science Student</h3>
+
+<p>
+I am a passionate Computer Science student interested in programming,
+software development and Artificial Intelligence.
+I enjoy learning new technologies and developing creative solutions
+to real-world problems.
+</p>
+
+<a href="resume.pdf" download class="btn-main">
+<i class="fas fa-download"></i> Download Resume
+</a>
+
+<a href="#contact" class="btn-main">
+Contact Me <i class="fas fa-arrow-right"></i>
+</a>
+</div>
+
+<div class="col-lg-5">
+<div class="hero-image">
+<i class="fas fa-user-graduate"></i>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container reveal">
+
+<h2 class="section-title">About <span>Me</span></h2>
+
+<div class="row align-items-center">
+
+<div class="col-lg-7">
+<h3>Hello! I'm D.S.Nikash</h3>
+
+<p class="about-text">
+I am a Computer Science student at Muthayammal College of Arts and Science.
+I have a strong interest in programming languages, Artificial Intelligence
+and modern technologies.
+</p>
+
+<p class="about-text">
+My goal is to become a skilled software developer and contribute to
+innovative technology projects. I continuously improve my technical
+knowledge through learning and practical projects.
+</p>
+
+<p class="about-text">
+My hobbies include playing video games and watching TV.
+</p>
+</div>
+
+<div class="col-lg-5 mt-4">
+<div class="info-card">
+<h4><i class="fas fa-user"></i> Personal Information</h4>
+<p>Name: D.S.Nikash</p>
+<p>Department: B.Sc. Computer Science</p>
+<p>College: Muthayammal College of Arts and Science</p>
+<p>Percentage: 87%</p>
+<p>Email: nick010@muthayammal.in</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container reveal">
+
+<h2 class="section-title">My <span>Skills</span></h2>
+
+<div class="row g-4">
+
+<div class="col-md-4 col-lg">
+<div class="skill-card">
+<h5>C</h5>
+<div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+<p class="skill-percent">85%</p>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="skill-card">
+<h5>C++</h5>
+<div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+<p class="skill-percent">80%</p>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="skill-card">
+<h5>Java</h5>
+<div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+<p class="skill-percent">75%</p>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="skill-card">
+<h5>Python</h5>
+<div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+<p class="skill-percent">85%</p>
+</div>
+</div>
+
+<div class="col-md-4 col-lg">
+<div class="skill-card">
+<h5>AI</h5>
+<div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+<p class="skill-percent">75%</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container reveal">
+
+<h2 class="section-title">My <span>Education</span></h2>
+
+<div class="row justify-content-center">
+<div class="col-lg-8">
+
+<div class="education-card text-center">
+<i class="fas fa-graduation-cap fa-3x mb-3" style="color:#a855f7"></i>
+
+<h4>B.Sc. Computer Science</h4>
+
+<p><strong>Muthayammal College of Arts and Science</strong></p>
+
+<p>Department: Computer Science</p>
+
+<p>Academic Achievement</p>
+
+<div class="percentage">87%</div>
+
+<p>Academic Percentage</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container reveal">
+
+<h2 class="section-title">My <span>Projects</span></h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="project-card">
+<i class="fas fa-robot"></i>
+
+<h4>AI Chatbot for College Enquiry</h4>
+
+<p>
+Developed an AI chatbot concept to provide information about college
+admissions, courses, departments and student enquiries.
+It helps users receive information quickly and easily.
+</p>
+
+<span class="badge bg-primary">Artificial Intelligence</span>
+<span class="badge bg-secondary">Chatbot</span>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="project-card">
+<i class="fas fa-credit-card"></i>
+
+<h4>Credit Card Secure Management</h4>
+
+<p>
+A project focused on secure credit card information management.
+It aims to protect user details and support safe handling of
+credit card information.
+</p>
+
+<span class="badge bg-primary">Security</span>
+<span class="badge bg-secondary">Management</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container reveal">
+
+<h2 class="section-title">Contact <span>Me</span></h2>
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="contact-form">
+
+<form id="contactForm">
+
+<input type="text" class="form-control"
+id="name" placeholder="Your Name" required>
+
+<input type="email" class="form-control"
+id="email" placeholder="Your Email" required>
+
+<input type="text" class="form-control"
+id="subject" placeholder="Subject" required>
+
+<textarea class="form-control"
+id="message" rows="5"
+placeholder="Your Message" required></textarea>
+
+<button type="submit" class="btn-main">
+<i class="fas fa-paper-plane"></i> Send Message
+</button>
+
+<p id="successMessage" class="mt-3"
+style="color:#4ade80;display:none;">
+Message submitted successfully!
+</p>
+
+</form>
+
+<div class="text-center mt-4">
+<p><i class="fas fa-envelope" style="color:#a855f7"></i>
+nick010@muthayammal.in</p>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<div class="container">
+
+<h4 style="color:#a855f7;">D.S.Nikash</h4>
+
+<p>Computer Science Student | Future Software Developer</p>
+
+<div class="social-icons">
+<a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+<a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+<a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="mailto:nick010@muthayammal.in" aria-label="Email"><i class="fas fa-envelope"></i></a>
+</div>
+
+<div class="mt-3">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+
+<p class="mt-3">
+© 2026 D.S.Nikash. All Rights Reserved.
+</p>
+
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// Contact Form
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    if(name && email && subject && message) {
+
+        document.getElementById("successMessage").style.display = "block";
+
+        this.reset();
+
+    }
+
+});
+
+// Scroll Animation
+function reveal() {
+
+    let elements = document.querySelectorAll(".reveal");
+
+    elements.forEach(function(element) {
+
+        let windowHeight = window.innerHeight;
+        let elementTop = element.getBoundingClientRect().top;
+
+        if(elementTop < windowHeight - 100) {
+            element.classList.add("active");
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+// Close mobile menu after clicking navigation
+document.querySelectorAll(".nav-link").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        let menu = document.getElementById("menu");
+
+        if(menu.classList.contains("show")) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
